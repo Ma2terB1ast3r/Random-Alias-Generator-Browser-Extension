@@ -30,7 +30,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 h1 {
@@ -58,20 +58,18 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /* margin: 12px 0; */
-    padding: 16px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--border-color);
 }
 
 .label {
     color: var(--label-color);
     flex-shrink: 0;
-    /* width: 32px;
-    height: 32px; */
     flex-shrink: 0;
 }
 
 .value {
+    font-size: 1.1rem;
     color: var(--text-color);
     margin-left: 12px;
     word-break: break-word;
@@ -86,7 +84,6 @@ h1 {
     cursor: pointer;
     padding: 0 5px;
     width: 42px;
-    /* height: 32px; */
     flex-shrink: 0;
 }
 
@@ -96,7 +93,3 @@ h1 {
     font-size: 0.65rem;
     display: none; /* Temporarily disabled */
 }
-
-/* .copy-btn:hover {
-    color: #00e6e6;
-} */

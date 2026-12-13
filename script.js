@@ -1,12 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
     const copyBtns = document.querySelectorAll('.copy-btn');
-    const nameElement = document.getElementById('name');
+    const firstNameElement = document.getElementById('firstname');
+    const lastNameElement = document.getElementById('lastname');
     const emailElement = document.getElementById('email');
     const phoneElement = document.getElementById('phone');
     const addressElement = document.getElementById('address');
 
-    if (!generateBtn || !nameElement || !emailElement || !phoneElement || !addressElement || copyBtns.length === 0) {
+    if (!generateBtn || !firstNameElement || !lastNameElement || !emailElement || !phoneElement || !addressElement || copyBtns.length === 0) {
         console.error('Generate button, copy buttons, or one or more user fields are missing from the DOM.');
         return;
     }
@@ -21,7 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(response => response.json())
             .then(data => {
                 const user = data.results[0];
-                nameElement.textContent = `${user.name.first} ${user.name.last}`;
+                firstNameElement.textContent = user.name.first;
+                lastNameElement.textContent = user.name.last;
                 emailElement.textContent = user.email;
                 phoneElement.textContent = user.phone;
                 addressElement.textContent = `${user.location.street.number} ${user.location.street.name}, ${user.location.city}, ${user.location.state} ${user.location.postcode}, ${user.location.country}`;
