@@ -5,9 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const lastNameElement = document.getElementById('lastname');
     const emailElement = document.getElementById('email');
     const phoneElement = document.getElementById('phone');
+    const dateOfBirthElement = document.getElementById('dob');
     const addressElement = document.getElementById('address');
 
-    if (!generateBtn || !firstNameElement || !lastNameElement || !emailElement || !phoneElement || !addressElement || copyBtns.length === 0) {
+    if (!generateBtn || !firstNameElement || !lastNameElement || !emailElement || !phoneElement || !dateOfBirthElement || !addressElement || copyBtns.length === 0) {
         console.error('Generate button, copy buttons, or one or more user fields are missing from the DOM.');
         return;
     }
@@ -26,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 lastNameElement.textContent = user.name.last;
                 emailElement.textContent = user.email;
                 phoneElement.textContent = user.phone;
+                dateOfBirthElement.textContent = user.dob.date.split('T')[0];
                 addressElement.textContent = `${user.location.street.number} ${user.location.street.name}, ${user.location.city}, ${user.location.state} ${user.location.postcode}, ${user.location.country}`;
             })
             .catch(error => console.error('Error fetching user data:', error));
