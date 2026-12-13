@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
+    const settingsBtn = document.getElementById('settings-btn');
     const copyBtns = document.querySelectorAll('.copy-btn');
     const firstNameElement = document.getElementById('firstname');
     const lastNameElement = document.getElementById('lastname');
@@ -8,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const dateOfBirthElement = document.getElementById('dob');
     const addressElement = document.getElementById('address');
 
-    if (!generateBtn || !firstNameElement || !lastNameElement || !emailElement || !phoneElement || !dateOfBirthElement || !addressElement || copyBtns.length === 0) {
-        console.error('Generate button, copy buttons, or one or more user fields are missing from the DOM.');
+    if (!generateBtn || !settingsBtn || !firstNameElement || !lastNameElement || !emailElement || !phoneElement || !dateOfBirthElement || !addressElement || copyBtns.length === 0) {
+        console.error('Generate button, settings button, copy buttons, or one or more user fields are missing from the DOM.');
         return;
     }
 
@@ -17,6 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
     copyBtns.forEach(btn => btn.addEventListener('click', copyToClipboard));
 
     generateUser(); // Automatically generate a user on page load
+
+    function openSettings() {
+        chrome.runtime.openOptionsPage();
+    }
+
+    settingsBtn.addEventListener('click', openSettings);
 
     function generateUser() {
         fetch('https://randomuser.me/api/')
