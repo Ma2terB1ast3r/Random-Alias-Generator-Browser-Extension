@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailSuffixInput = document.getElementById('email-suffix');
     const saveSettingsBtn = document.getElementById('save-settings-btn');
 
-    // Load saved settings from chrome.storage
-    chrome.storage.sync.get(['gender', 'nationality', 'emailSuffix'], (result) => {
+    // Load saved settings from browser.storage
+    browser.storage.sync.get(['gender', 'nationality', 'emailSuffix'], (result) => {
         if (result.gender) {
             genderInput.value = result.gender;
         }
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             emailSuffix = emailSuffixInput.value.trim();
         }
-        chrome.storage.sync.set({ gender, nationality, emailSuffix }, () => {
+        browser.storage.sync.set({ gender, nationality, emailSuffix }, () => {
             alert('Settings saved successfully!');
         });
         console.log('Saved settings:', { gender, nationality, emailSuffix });

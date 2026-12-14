@@ -5,8 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
         nationality: ''
     };
 
-    // Load saved settings from chrome.storage
-    chrome.storage.sync.get(['gender', 'nationality', 'emailSuffix'], (result) => {
+    // Load saved settings from browser.storage
+    browser.storage.sync.get(['gender', 'nationality', 'emailSuffix'], (result) => {
         settings.gender = result.gender || '';
         settings.nationality = result.nationality || '';
         settings.emailSuffix = result.emailSuffix || '';
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     function openSettings() {
-        chrome.runtime.openOptionsPage();
+        browser.runtime.openOptionsPage();
     }
 
     settingsBtn.addEventListener('click', openSettings);
