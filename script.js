@@ -11,7 +11,24 @@ document.addEventListener('DOMContentLoaded', () => {
         settings.nationality = result.nationality || '';
         settings.emailSuffix = result.emailSuffix || '';
         console.log('Loaded settings:', result);
-        generateUser(); // Automatically generate a user on page load
+
+        browser.storage.session.get('generatedUser')
+            .then(({ generatedUser }) => {
+                if (generatedUser) {
+                    firstNameElement.textContent = generatedUser.firstName;
+                    lastNameElement.textContent = generatedUser.lastName;
+                    emailElement.textContent = generatedUser.email;
+                    phoneElement.textContent = generatedUser.phone;
+                    dateOfBirthElement.textContent = generatedUser.dateOfBirth;
+                    addressElement.textContent = generatedUser.address;
+                } else {
+                    generateUser(); // Generate a user only when none is saved
+                }
+            })
+            .catch(error => {
+                console.error('Error loading generated user:', error);
+                generateUser();
+            });
     });
 
     const copyAllBtn = document.getElementById('copy-all-btn');
@@ -59,6 +76,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 phoneElement.textContent = user.phone;
                 dateOfBirthElement.textContent = user.dob.date.split('T')[0];
                 addressElement.textContent = `${user.location.street.number} ${user.location.street.name}, ${user.location.city}, ${user.location.state} ${user.location.postcode}, ${user.location.country}`;
+
+                browser.storage.session.set({
+                    generatedUser: {
+                        firstName: firstNameElement.textContent,
+                        lastName: lastNameElement.textContent,
+                        email: emailElement.textContent,
+                        phone: phoneElement.textContent,
+                        dateOfBirth: dateOfBirthElement.textContent,
+                        address: addressElement.textContent
+                    }
+                }).catch(error => console.error('Error storing generated user:', error));
             })
             .catch(error => console.error('Error fetching user data:', error));
     }
