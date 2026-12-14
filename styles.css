@@ -126,3 +126,22 @@ button {
     font-weight: bold;
     transition: background-color 0.2s ease;
 }
+
+
+.copy-btn .primary-icon {
+    display: block;
+}
+
+.copy-btn .secondary-icon {
+    display: none;
+}
+
+.info-item:hover .copy-btn .primary-icon,
+.copy-btn:focus-visible .primary-icon {
+    display: none;
+}
+
+.info-item:hover .copy-btn .secondary-icon,
+.copy-btn:focus-visible .secondary-icon {
+    display: block;
+}
