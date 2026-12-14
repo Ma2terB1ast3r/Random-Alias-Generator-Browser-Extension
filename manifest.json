@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Random Alias Generator",
   "version": "2.0",
-  "description": "Generate random alias information with copy functionality",
+  "description": "Fetch realistic random aliases for better privacy and security.",
   "permissions": [
     "clipboardWrite",
     "storage"

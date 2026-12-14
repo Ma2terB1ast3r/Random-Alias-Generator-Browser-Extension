@@ -1,33 +1,45 @@
-# Random User Generator-Chrome Extension
-Overview
-Random User Generator is a Chrome extension that allows users to generate random user information such as names, email addresses, phone numbers, and addresses. The generated information can be easily copied to the clipboard for use in various applications.
+# Random Alias Generator-Chrome Extension
 
-![image](https://github.com/user-attachments/assets/d0421db4-56f7-465f-950c-552ff001de45)
+## Overview
 
+Random Alias Generator is a browser extension that allows users to create random alias information such as names, email addresses, phone numbers, and addresses. The generated information can be easily copied to the clipboard for use in various applications. It uses the [RandomUser.me](https://randomuser.me/) API to fetch realistic user data.
 
-# Features
-Generate random user data with a single click.
-Copy generated information (name, email, phone, address) to the clipboard using intuitive buttons.
-Dark mode design for a sleek and modern user experience.File Structure
+![image](DemoScreenshot.png)
+
+## Features
+
+- Fetch random alias data with a single click.
+- Copy generated information (name, email, phone, date of birth, address) to the clipboard with buttons.
+- Filter by gender and nationality to customize the generated data.
+- Customise the default email suffix/domain for generated email addresses.
+
+## File Structure
+
 ```
-Random-User-Generator/
+Random-Alias-Generator-Browser-Extension/
 ├── manifest.json       # Manifest file for the extension
+├── options.html        # HTML file for the extension's options/settings page
+├── options.js          # JavaScript file for handling settings and saving preferences
 ├── popup.html          # HTML file for the extension's popup
 ├── script.js           # JavaScript file for generating user data and copy functionality
 └── styles.css          # CSS file for styling the extension
 ```
-# Installation
-Download or clone this repository to your local machine.
-Open Chrome and navigate to chrome://extensions/.
-Enable "Developer mode" by toggling the switch in the top right corner.
-Click on "Load unpacked" and select the directory containing the extension files.
-The extension should now appear in your extensions list.
 
-# Usage
-Click on the Random User Generator extension icon in the Chrome toolbar.
-Click the "Generate" button to create random user information.
-Use the copy buttons (📋) next to each piece of information to copy it to your clipboard.
-Paste the copied information wherever you need it.
+## Installation
 
-# Contributing
+1. Download or clone this repository to your local machine.
+2. Open Chrome and navigate to chrome://extensions/.
+3. Enable "Developer mode" by toggling the switch in the top right corner.
+4. Click on "Load unpacked" and select the directory containing the extension files.
+5. The extension should now appear in your extensions list.
+
+## Usage
+
+1. Click on the Random Alias Generator extension icon in the Chrome toolbar.
+2. Click the "Generate" button to create random alias information.
+3. Use the icon buttons next to each piece of information to copy it to your clipboard, or select the text and copy it manually.
+4. Paste the copied information wherever you need it.
+
+## Contributing
+
 Feel free to fork this repository and submit pull requests for any improvements or features you'd like to add.
