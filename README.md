@@ -1,4 +1,4 @@
-# Random Alias Generator-Chrome Extension
+# Random Alias Generator Browser Extension
 
 ## Overview
 
