@@ -6,9 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Load saved settings from chrome.storage
-    chrome.storage.sync.get(['gender', 'nationality'], (result) => {
+    chrome.storage.sync.get(['gender', 'nationality', 'emailSuffix'], (result) => {
         settings.gender = result.gender || '';
         settings.nationality = result.nationality || '';
+        settings.emailSuffix = result.emailSuffix || '';
         console.log('Loaded settings:', result);
         generateUser(); // Automatically generate a user on page load
     });
@@ -52,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const user = data.results[0];
                 firstNameElement.textContent = user.name.first;
                 lastNameElement.textContent = user.name.last;
-                emailElement.textContent = user.email;
+                emailElement.textContent = user.email.replace(/@.*$/, settings.emailSuffix ? settings.emailSuffix : '@example.com');
                 phoneElement.textContent = user.phone;
                 dateOfBirthElement.textContent = user.dob.date.split('T')[0];
                 addressElement.textContent = `${user.location.street.number} ${user.location.street.name}, ${user.location.city}, ${user.location.state} ${user.location.postcode}, ${user.location.country}`;
