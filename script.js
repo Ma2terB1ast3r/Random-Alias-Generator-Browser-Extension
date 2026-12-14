@@ -1,4 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Init settings object with default values
+    settings = {
+        gender: '',
+        nationality: ''
+    };
+
+    // Load saved settings from chrome.storage
+    chrome.storage.sync.get(['gender', 'nationality'], (result) => {
+        settings.gender = result.gender || '';
+        settings.nationality = result.nationality || '';
+        console.log('Loaded settings:', result);
+        generateUser(); // Automatically generate a user on page load
+    });
+
     const generateBtn = document.getElementById('generate-btn');
     const settingsBtn = document.getElementById('settings-btn');
     const copyBtns = document.querySelectorAll('.copy-btn');
@@ -17,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
     generateBtn.addEventListener('click', generateUser);
     copyBtns.forEach(btn => btn.addEventListener('click', copyToClipboard));
 
-    generateUser(); // Automatically generate a user on page load
 
     function openSettings() {
         chrome.runtime.openOptionsPage();
@@ -26,7 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
     settingsBtn.addEventListener('click', openSettings);
 
     function generateUser() {
-        fetch('https://randomuser.me/api/')
+        apiUrl = 'https://randomuser.me/api/?inc=name,email,phone,dob,location,gender&noinfo';
+        if (settings.gender && settings.gender !== '') {
+            apiUrl += `&gender=${settings.gender}`;
+        }
+        if (settings.nationality && settings.nationality !== '') {
+            apiUrl += `&nat=${settings.nationality}`;
+        }
+        fetch(apiUrl)
             .then(response => response.json())
             .then(data => {
                 const user = data.results[0];

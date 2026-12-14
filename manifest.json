@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Random User Generator",
-  "version": "1.0",
-  "description": "Generate random user information with copy functionality",
+  "name": "Random Alias Generator",
+  "version": "2.0",
+  "description": "Generate random alias information with copy functionality",
   "permissions": [
-    "clipboardWrite"
+    "clipboardWrite",
+    "storage"
   ],
   "host_permissions": [
     "https://randomuser.me/*"

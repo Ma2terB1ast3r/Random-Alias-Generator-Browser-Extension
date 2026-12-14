@@ -5,13 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
+    <script src="options.js" defer></script>
     <title>Alias Settings</title>
 </head>
 
 <body>
     <main class="container">
         <h1>Settings</h1>
-        <p>There are no configurable settings yet.</p>
+        <div class="settings-item">
+            <label for="gender">Gender:</label>
+            <select id="gender">
+                <option value="any">Any</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <label for="nationality">Nationality:</label>
+            <select id="nationality">
+                <option value="any">Any</option>
+                <option value="AU">Australia (AU)</option>
+                <option value="BR">Brazil (BR)</option>
+                <option value="CA">Canada (CA)</option>
+                <option value="CH">Switzerland (CH)</option>
+                <option value="DE">Germany (DE)</option>
+                <option value="DK">Denmark (DK)</option>
+                <option value="ES">Spain (ES)</option>
+                <option value="FI">Finland (FI)</option>
+                <option value="FR">France (FR)</option>
+                <option value="GB">United Kingdom (GB)</option>
+                <option value="IE">Ireland (IE)</option>
+                <option value="IN">India (IN)</option>
+                <option value="IR">Iran (IR)</option>
+                <option value="MX">Mexico (MX)</option>
+                <option value="NL">Netherlands (NL)</option>
+                <option value="NO">Norway (NO)</option>
+                <option value="NZ">New Zealand (NZ)</option>
+                <option value="RS">Serbia (RS)</option>
+                <option value="TR">Turkey (TR)</option>
+                <option value="UA">Ukraine (UA)</option>
+                <option value="US">United States (US)</option>
+            </select>
+        </div>
+        <button id="save-settings-btn">Save Settings</button>
     </main>
 </body>
 
